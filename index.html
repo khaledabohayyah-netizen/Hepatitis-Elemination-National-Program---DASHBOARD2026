@@ -1,603 +1,390 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة مؤشرات برنامج مكافحة الالتهاب الكبدي (ج) — 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة مؤشرات التهاب الكبد (ج)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#06090f;--bg2:#0c1220;--card:#111a2e;--card2:#152038;--em:#00e5a0;--emd:rgba(0,229,160,.12);--bl:#3b82f6;--bld:rgba(59,130,246,.12);--am:#f59e0b;--amd:rgba(245,158,11,.12);--rd:#ef4444;--rdd:rgba(239,68,68,.12);--pr:#a78bfa;--prd:rgba(167,139,250,.12);--cy:#22d3ee;--cyd:rgba(34,211,238,.12);--pk:#f472b6;--pkd:rgba(244,114,182,.12);--lm:#a3e635;--gn:#10b981;--gnd:rgba(16,185,129,.12);--t1:#f0f4f8;--t2:#8b9dc3;--t3:#4a5f82;--bdr:rgba(255,255,255,.05);--r:18px;--rs:12px;--rx:8px}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden}
-.orb{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
-.o1{width:600px;height:600px;top:-200px;right:-100px;background:rgba(0,229,160,.04)}
-.o2{width:500px;height:500px;bottom:-150px;left:-100px;background:rgba(59,130,246,.04)}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
-.w{position:relative;z-index:1;max-width:1600px;margin:0 auto;padding:0 24px 60px}
-.hdr{padding:28px 0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--bdr);margin-bottom:28px}
-.hdr-r{display:flex;align-items:center;gap:16px}
-.logo{width:52px;height:52px;background:linear-gradient(135deg,var(--em),var(--bl));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 24px rgba(0,229,160,.2)}
-.hdr-t h1{font-family:'Cairo',sans-serif;font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--em),var(--cy));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hdr-t p{font-size:13px;color:var(--t2);margin-top:2px}
-.hdr-l{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.bdg{padding:6px 16px;border-radius:20px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
-.bdg-live{background:var(--emd);color:var(--em);border:1px solid rgba(0,229,160,.2)}
-.bdg-live::before{content:'';width:7px;height:7px;background:var(--em);border-radius:50%;animation:pls 2s infinite}
-@keyframes pls{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,229,160,.5)}50%{opacity:.6;box-shadow:0 0 0 6px rgba(0,229,160,0)}}
-.bdg-yr{background:var(--bld);color:var(--bl);border:1px solid rgba(59,130,246,.2)}
-.bdg-ref{background:rgba(245,158,11,.12);color:var(--am);border:1px solid rgba(245,158,11,.2);cursor:pointer;transition:all .3s}
-.bdg-ref:hover{background:rgba(245,158,11,.25)}
-.upd{font-size:11px;color:var(--t3)}
-#lastUpdate{color:var(--am);font-weight:600}
-.loader{display:flex;align-items:center;justify-content:center;padding:120px 0;flex-direction:column;gap:16px}
-.spinner{width:48px;height:48px;border:4px solid var(--bdr);border-top-color:var(--em);border-radius:50%;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loader p{color:var(--t2);font-size:14px}
-.method-info{background:var(--card);border:1px solid rgba(0,229,160,.2);border-radius:var(--r);padding:14px 20px;margin-bottom:20px;font-size:12px;color:var(--t2);display:flex;align-items:center;gap:10px}
-.method-info .tag{padding:3px 10px;border-radius:12px;font-weight:700;font-size:11px}
-.tag-ok{background:var(--emd);color:var(--em)}
-.tag-fallback{background:var(--amd);color:var(--am)}
-.kpi-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:28px}
-.kc{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px 18px;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.4,0,.2,1)}
-.kc:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.1)}
-.kc::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;border-radius:var(--r) var(--r) 0 0}
-.ki{width:40px;height:40px;border-radius:var(--rx);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
-.kl{font-size:12px;color:var(--t2);margin-bottom:6px;font-weight:500}
-.kv{font-family:'Cairo',sans-serif;font-size:32px;font-weight:900;line-height:1;margin-bottom:4px}
-.ks{font-size:11px;color:var(--t3)}.kp{font-size:12px;font-weight:700;padding:2px 8px;border-radius:12px}
-.k1::before{background:linear-gradient(90deg,var(--em),var(--cy))}.k1 .ki{background:var(--emd);color:var(--em)}.k1 .kv{color:var(--em)}
-.k2::before{background:linear-gradient(90deg,var(--bl),var(--pr))}.k2 .ki{background:var(--bld);color:var(--bl)}.k2 .kv{color:var(--bl)}
-.k3::before{background:linear-gradient(90deg,var(--gn),var(--lm))}.k3 .ki{background:var(--gnd);color:var(--gn)}.k3 .kv{color:var(--gn)}
-.k4::before{background:linear-gradient(90deg,var(--am),#fb923c)}.k4 .ki{background:var(--amd);color:var(--am)}.k4 .kv{color:var(--am)}
-.k5::before{background:linear-gradient(90deg,var(--cy),var(--em))}.k5 .ki{background:var(--cyd);color:var(--cy)}.k5 .kv{color:var(--cy)}
-.k6::before{background:linear-gradient(90deg,var(--rd),var(--pk))}.k6 .ki{background:var(--rdd);color:var(--rd)}.k6 .kv{color:var(--rd)}
-.k7::before{background:linear-gradient(90deg,var(--pr),var(--pk))}.k7 .ki{background:var(--prd);color:var(--pr)}.k7 .kv{color:var(--pr)}
-.k8::before{background:linear-gradient(90deg,var(--pk),var(--am))}.k8 .ki{background:var(--pkd);color:var(--pk)}.k8 .kv{color:var(--pk)}
-.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:28px}
-.gc{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:24px 20px;text-align:center}
-.gc h3{font-size:13px;color:var(--t2);margin-bottom:16px;font-weight:500}
-.gw{position:relative;width:130px;height:130px;margin:0 auto 12px}.gw canvas{width:130px;height:130px}
-.gval{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cairo',sans-serif;font-size:28px;font-weight:900}
-.gd{font-size:11px;color:var(--t3);line-height:1.5}
-.fn{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:28px;margin-bottom:28px}
-.fn-t{font-size:16px;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:10px}
-.fn-s{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
-.fn-i{text-align:center;flex:1;min-width:120px}
-.fn-b{border-radius:var(--rx);display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;font-size:24px;font-weight:900;color:#fff;margin:0 4px;transition:transform .3s}
-.fn-b:hover{transform:scale(1.05)}
-.fn-l{font-size:11px;color:var(--t2);margin-top:10px;font-weight:500}
-.fn-a{font-size:20px;color:var(--t3);flex-shrink:0;margin:0 -4px}
-.fn-r{font-size:10px;font-weight:700;color:var(--em);margin-top:4px}
-.cg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:28px}
-@media(max-width:900px){.cg{grid-template-columns:1fr}}
-.cc{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:24px}
-.cc.fw{grid-column:1/-1}
-.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.ch h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.ccn{position:relative;width:100%}.ccn canvas{width:100%!important}
-.ts{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:24px;margin-bottom:28px;overflow-x:auto}
-.ts h3{font-size:15px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-thead th{background:var(--card2);color:var(--t2);font-weight:600;padding:12px 14px;text-align:right;border-bottom:1px solid var(--bdr);white-space:nowrap}
-tbody td{padding:11px 14px;border-bottom:1px solid var(--bdr)}
-tbody tr:hover{background:rgba(255,255,255,.02)}
-.ft{text-align:center;padding:24px 0;border-top:1px solid var(--bdr);color:var(--t3);font-size:12px}
-.ft span{color:var(--em);font-weight:700}
-@keyframes fsu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.anim{animation:fsu .5s ease forwards;opacity:0}
-@media(max-width:768px){.w{padding:0 12px 40px}.hdr-t h1{font-size:17px}.kpi-g{grid-template-columns:repeat(2,1fr);gap:10px}.kv{font-size:26px}.gg{grid-template-columns:repeat(2,1fr)}.fn-s{flex-direction:column}.fn-a{transform:rotate(90deg)}.pcr-pipeline{flex-direction:column}.pcr-stage{border-left:none;border-bottom:1px solid var(--bdr)}.pcr-stage::after{display:none}.pcr-kpi{grid-template-columns:repeat(2,1fr)}.pcr-alerts-grid{grid-template-columns:1fr}}
-
-/* ===== PCR Pipeline Tracker Section ===== */
-.pcr-section{margin-bottom:28px}
-.pcr-header{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.pcr-header-r{display:flex;align-items:center;gap:12px}
-.pcr-icon{width:44px;height:44px;background:linear-gradient(135deg,#22d3ee,#3b82f6);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 20px rgba(34,211,238,.2)}
-.pcr-header h2{font-family:'Cairo',sans-serif;font-size:18px;font-weight:800;background:linear-gradient(135deg,var(--cy),var(--bl));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.pcr-header p{font-size:12px;color:var(--t2);margin-top:2px}
-.pcr-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
-.pcr-kc{background:var(--card);border:1px solid var(--bdr);border-radius:var(--rs);padding:16px 14px;position:relative;overflow:hidden;transition:all .3s}
-.pcr-kc:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.1)}
-.pcr-kc::before{content:'';position:absolute;top:0;right:0;left:0;height:2px}
-.pcr-kc .pkl{font-size:11px;color:var(--t2);margin-bottom:4px;font-weight:500}
-.pcr-kc .pkv{font-family:'Cairo',sans-serif;font-size:26px;font-weight:900;line-height:1;margin-bottom:3px}
-.pcr-kc .pks{font-size:10px;color:var(--t3)}
-.pk1::before{background:var(--cy)}.pk1 .pkv{color:var(--cy)}
-.pk2::before{background:var(--bl)}.pk2 .pkv{color:var(--bl)}
-.pk3::before{background:var(--am)}.pk3 .pkv{color:var(--am)}
-.pk4::before{background:var(--rd)}.pk4 .pkv{color:var(--rd)}
-.pk5::before{background:var(--pr)}.pk5 .pkv{color:var(--pr)}
-.pk6::before{background:var(--gn)}.pk6 .pkv{color:var(--gn)}
-
-.pcr-pipeline-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;margin-bottom:16px}
-.pcr-pipeline-card h3{font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--t1)}
-.pcr-pipeline{display:flex;gap:0;border-radius:var(--rs);overflow:hidden;border:1px solid var(--bdr)}
-.pcr-stage{flex:1;padding:16px 10px;text-align:center;position:relative;background:var(--card2);border-left:1px solid var(--bdr);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background .2s}
-.pcr-stage:last-child{border-left:none}
-.pcr-stage:hover{background:rgba(255,255,255,.03)}
-.pcr-stage .ps-count{font-family:'Cairo',sans-serif;font-size:28px;font-weight:900;line-height:1}
-.pcr-stage .ps-label{font-size:11px;color:var(--t2);font-weight:500}
-.pcr-stage .ps-pct{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700;margin-top:2px}
-.pcr-stage:nth-child(1) .ps-count{color:var(--cy)}.pcr-stage:nth-child(1) .ps-pct{background:var(--cyd);color:var(--cy)}
-.pcr-stage:nth-child(2) .ps-count{color:var(--bl)}.pcr-stage:nth-child(2) .ps-pct{background:var(--bld);color:var(--bl)}
-.pcr-stage:nth-child(3) .ps-count{color:var(--am)}.pcr-stage:nth-child(3) .ps-pct{background:var(--amd);color:var(--am)}
-.pcr-stage:nth-child(4) .ps-count{color:var(--rd)}.pcr-stage:nth-child(4) .ps-pct{background:var(--rdd);color:var(--rd)}
-.pcr-stage:nth-child(5) .ps-count{color:var(--pr)}.pcr-stage:nth-child(5) .ps-pct{background:var(--prd);color:var(--pr)}
-.pcr-stage:nth-child(6) .ps-count{color:var(--gn)}.pcr-stage:nth-child(6) .ps-pct{background:var(--gnd);color:var(--gn)}
-.pcr-stage::after{content:'◀';position:absolute;left:-6px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--t3);z-index:1}
-.pcr-stage:last-child::after{display:none}
-
-.pcr-charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-@media(max-width:768px){.pcr-charts{grid-template-columns:1fr}}
-
-.pcr-alerts-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px}
-.pcr-alerts-card h3{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--t1)}
-.pcr-alerts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pcr-alert-item{border-radius:var(--rs);padding:14px;text-align:center;border:1px solid}
-.pa-ok{background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.15)}.pa-ok .pa-val{color:var(--gn)}
-.pa-warn{background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.15)}.pa-warn .pa-val{color:var(--am)}
-.pa-danger{background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.15)}.pa-danger .pa-val{color:var(--rd)}
-.pa-label{font-size:11px;color:var(--t2);margin-bottom:4px}
-.pa-val{font-family:'Cairo',sans-serif;font-size:22px;font-weight:900}
-.pa-desc{font-size:10px;color:var(--t3);margin-top:2px}
+:root{
+  color-scheme:light;
+  --ground:#eef3f4; --sheet:#ffffff; --well:#e6edef; --line:#d5dfe2; --ink:#0c2d36; --ink2:#4d6870; --rail:#0c3a46; --rail2:#14505f; --railink:#e9f3f5; --railink2:#a9c6cd; --focus:#257de0;
+  --confirmed:#257de0; --referred:#ee7fac; --treated:#008a17; --new:#f2a600; --previous:#f47230; --negative:#00b894; --outside:#6a4ce2; --lost:#ec4647;
+  --main:#257de0; --ghost:#a9bcc2; --warnbg:#fff3d6; --badbg:#fde4e4;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0a191e; --sheet:#12262c; --well:#1b343c; --line:#27434c; --ink:#eaf3f5; --ink2:#a3bac1; --rail:#071317; --rail2:#173740; --railink:#eaf3f5; --railink2:#93afb7; --focus:#7db8f5;
+  --confirmed:#338ced; --referred:#e24d8b; --treated:#0aac23; --new:#d28e05; --previous:#e76624; --negative:#00a888; --outside:#9887ef; --lost:#eb6263;
+  --main:#338ced; --ghost:#56727b; --warnbg:#3b3012; --badbg:#43201f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3,.num{font-family:Alexandria,"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.35;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--rail);color:var(--railink);padding:28px 16px 20px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:20px}
+.brand{padding:0 12px}
+.brand h1{font-size:19px;font-weight:700}
+.brand p{margin:6px 0 0;font-size:14px;color:var(--railink2)}
+.years{display:grid;grid-template-columns:1fr 1fr;background:var(--rail2);border-radius:10px;padding:4px}
+.years button{padding:7px 0;border-radius:7px;font-weight:600;color:var(--railink2)}
+.years button[aria-pressed="true"]{background:var(--railink);color:#0c3a46}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav .grp{margin:14px 12px 4px;font-size:13px;color:var(--railink2)}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:8px;text-align:start;white-space:nowrap}
+.nav button:hover{background:var(--rail2)}
+.nav button[aria-current="page"]{background:var(--railink);color:#0c3a46;font-weight:600}
+.nav button:disabled{opacity:.45;cursor:default;background:none}
+.nav .k{width:10px;height:10px;border-radius:3px;flex:none}
+.nav .c{margin-inline-start:auto;font-family:Alexandria,sans-serif;font-size:14px;font-variant-numeric:tabular-nums}
+.tools{margin-top:auto;display:flex;gap:8px;padding:0 4px}
+.tools button{flex:1;border:1px solid var(--rail2);border-radius:8px;padding:7px;font-size:14px}
+.tools button:hover{background:var(--rail2)}
+main{padding:32px clamp(16px,3vw,44px) 56px;max-width:1440px;width:100%}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.top h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}
+.top p{margin:4px 0 0;color:var(--ink2);max-width:70ch}
+.stamp{font-size:14px;color:var(--ink2);text-align:end}
+.path{background:var(--sheet);border-radius:18px;padding:24px 28px 18px;margin-bottom:28px}
+.path h3,.box h3{font-size:17px;font-weight:600}
+.path>p{margin:4px 0 12px;color:var(--ink2);font-size:15px}
+.path svg{display:block;width:100%;height:auto}
+.path .go{cursor:pointer}
+.path .go:hover .band,.path .go:focus-visible .band{opacity:.42}
+.path .go:focus-visible{outline:none}
+.band{opacity:.24;transition:opacity .15s}
+.steps{display:none}
+.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 32px;border-block:1px solid var(--line)}
+.rate{padding:18px 22px;border-inline-start:1px solid var(--line)}
+.rate:first-child{border:0;padding-inline-start:4px}
+.rate .num{font-size:32px;font-weight:700}
+.rate b{font-weight:600;display:block}
+.rate small{display:block;color:var(--ink2);font-size:14px;line-height:1.5;margin-top:6px}
+.meter{height:8px;border-radius:4px;background:color-mix(in srgb,var(--c) 22%,var(--sheet));margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:4px;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.box{background:var(--sheet);border-radius:14px;padding:20px 22px;grid-column:span 4;min-width:0;display:flex;flex-direction:column}
+.w5{grid-column:span 5}.w6{grid-column:span 6}.w7{grid-column:span 7}.w8{grid-column:span 8}.w12{grid-column:span 12}
+.box header{display:flex;align-items:start;gap:12px;margin-bottom:14px}
+.box header div{flex:1;min-width:0}
+.box header p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.swap{font-size:13px;color:var(--ink2);border:1px solid var(--line);border-radius:7px;padding:3px 9px;white-space:nowrap}
+.swap:hover{color:var(--ink);border-color:var(--ink2)}
+.box svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;fill:var(--ink)}
+svg .t2{fill:var(--ink2)} svg .n{font-family:Alexandria,sans-serif;font-weight:600}
+.hb{display:grid;grid-template-columns:minmax(90px,min(38%,230px)) 1fr auto;gap:7px 12px;align-items:center;font-size:15px}
+.hb .l{overflow-wrap:anywhere;line-height:1.35}
+.hb .b{height:16px}
+.hb .b i{display:block;height:100%;background:var(--c,var(--main));border-radius:4px 0 0 4px;min-width:2px}
+.hb .v{font-family:Alexandria,sans-serif;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;min-width:2ch;text-align:end}
+.split{display:flex;gap:2px;height:28px;margin-bottom:10px}
+.split i{display:block;border-radius:4px;min-width:3px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
+.keys span{display:inline-flex;align-items:center;gap:8px}
+.keys span::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c)}
+.keys b{font-family:Alexandria,sans-serif;font-weight:600}
+.stack{display:flex;flex-direction:column;gap:22px}
+.stack h4:empty{display:none}.stack h4{margin:0 0 8px;font-size:15px;font-weight:500;color:var(--ink2)}
+.none{color:var(--ink2);margin:0;font-size:15px}
+.lead{display:flex;flex-wrap:wrap;gap:8px 48px;align-items:end;border-block:1px solid var(--line);padding:18px 4px;margin-bottom:28px}
+.lead .num{font-size:52px;font-weight:700;line-height:1.1}
+.lead div>span{color:var(--ink2);font-size:15px;display:block}
+.lead .mid .num{font-size:28px}
+.note{background:var(--warnbg);border-radius:12px;padding:14px 18px;margin:0 0 24px}
+.txt{text-decoration:underline;text-underline-offset:4px;font-weight:600;padding:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;color:var(--ink2);text-align:start;font-size:14px;white-space:nowrap}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line)}
+td.q,th.q{text-align:center;font-variant-numeric:tabular-nums}
+td.q b{font-family:Alexandria,sans-serif;font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+.hid{color:var(--ink2);font-size:13px}
+.foot{margin-top:32px;color:var(--ink2);font-size:14px;max-width:90ch}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--sheet);padding:7px 11px;border-radius:8px;font-size:14px;line-height:1.5;max-width:260px;opacity:0;transition:opacity .1s}
+.state{min-height:60vh;display:grid;place-content:center;text-align:center;gap:10px;justify-items:center}
+.state button{background:var(--ink);color:var(--sheet);border-radius:9px;padding:9px 20px;font-weight:600;margin-top:6px}
+@media(max-width:1180px){.box,.w5,.w7,.w8{grid-column:span 6}.w12{grid-column:span 12}.rates{grid-template-columns:1fr 1fr}.rate:nth-child(3){border:0;padding-inline-start:4px}.rate:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:820px){
+  .app{display:block}
+  .rail{position:sticky;z-index:5;height:auto;padding:14px 14px 10px;gap:10px;overflow:visible}
+  .brand{display:flex;align-items:center;justify-content:space-between;padding:0}.brand h1{font-size:16px}.brand p{display:none}
+  .years{position:absolute;inset-inline-end:14px;top:10px;width:128px}.years button{padding:3px 0;font-size:14px}
+  .nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:4px 14px}.nav .grp{display:none}.nav button{width:auto;padding:6px 11px;background:var(--rail2)}
+  .tools{display:none}
+  main{padding-top:20px}
+  .box,.w5,.w6,.w7,.w8,.w12{grid-column:span 12}
+  .path{padding:18px}.path svg{display:none}.steps{display:block}
+  .stamp{text-align:start}
+  .lead{gap:14px 32px}
+  .wide{overflow-x:auto}.wide svg{min-width:560px}
+}
+@media(max-width:480px){.rates{grid-template-columns:1fr}.rate,.rate:first-child,.rate:nth-child(3){border:0;padding-inline:4px}.rate+.rate{border-top:1px solid var(--line)!important}}
+@media(prefers-reduced-motion:no-preference){.path .band{stroke-dasharray:none;animation:draw .9s ease-out both}@keyframes draw{from{opacity:0}}}
+@media print{.rail,.swap{display:none}.app{display:block}body{background:#fff}.box,.path{break-inside:avoid;border:1px solid var(--line)}}
 </style>
 </head>
 <body>
-<div class="orb o1"></div><div class="orb o2"></div>
-<div class="w">
-<header class="hdr">
-<div class="hdr-r"><div class="logo">🛡️</div><div class="hdr-t"><h1>برنامج مكافحة الالتهاب الكبدي الفيروسي (ج)</h1><p>التجمع الصحي الثاني بالرياض — لوحة المؤشرات الحية 2026</p></div></div>
-<div class="hdr-l">
-<span class="bdg bdg-live">مباشر</span>
-<span class="bdg bdg-yr">📅 2026</span>
-<span class="bdg bdg-ref" onclick="loadAllData()">🔄 تحديث</span>
-<span class="upd">آخر تحديث: <span id="lastUpdate">جاري التحميل...</span></span>
+<div class="app">
+  <aside class="rail">
+    <div class="brand"><h1>التهاب الكبد (ج)</h1><p>برنامج المكافحة، التجمع الصحي الثاني بالرياض</p></div>
+    <div class="years" role="group" aria-label="السنة" id="years"></div>
+    <nav class="nav" id="nav" aria-label="صفحات اللوحة"></nav>
+    <div class="tools"><button id="theme">الوضع الداكن</button><button id="print">طباعة</button></div>
+  </aside>
+  <main id="main"><div class="state"><p>جاري تحميل البيانات</p></div></main>
 </div>
-</header>
-<div id="methodInfo" class="method-info" style="display:none"></div>
-<div id="loading" class="loader"><div class="spinner"></div><p>جاري تحميل البيانات...</p></div>
-<div id="dashboard" style="display:none">
-<section class="kpi-g" id="kpiSection"></section>
-<section class="gg" id="gaugeSection"></section>
-<section class="fn" id="funnelSection"></section>
-<section class="cg" id="chartsSection"></section>
-<section class="ts" id="tableSection"></section>
-
-<!-- ===== PCR Pipeline Tracker Section ===== -->
-<section class="pcr-section" id="pcrSection">
-<div class="pcr-header anim">
-<div class="pcr-header-r"><div class="pcr-icon">🧬</div><div><h2>متتبع فحوصات PCR</h2><p>تتبع مسار العينة من السحب حتى الربط بالعلاج</p></div></div>
-<span class="bdg" style="background:var(--cyd);color:var(--cy);border:1px solid rgba(34,211,238,.2)">📅 تحديث تلقائي</span>
-</div>
-<div class="pcr-kpi" id="pcrKpi"></div>
-<div class="pcr-pipeline-card anim">
-<h3><span class="dot" style="background:var(--cy)"></span> مسار العينة</h3>
-<div class="pcr-pipeline" id="pcrPipeline"></div>
-</div>
-<div class="pcr-charts">
-<div class="cc anim"><div class="ch"><h3><span class="dot" style="background:var(--cy)"></span> حالة العينات</h3></div><div class="ccn" style="height:260px"><canvas id="pcrStatusChart"></canvas></div></div>
-<div class="cc anim"><div class="ch"><h3><span class="dot" style="background:var(--am)"></span> التنبيهات النشطة</h3></div><div class="ccn" style="height:260px"><canvas id="pcrAlertChart"></canvas></div></div>
-</div>
-<div class="pcr-alerts-card anim">
-<h3><span class="dot" style="background:var(--rd)"></span> ملخص التنبيهات</h3>
-<div class="pcr-alerts-grid" id="pcrAlerts"></div>
-</div>
-</section>
-
-<footer class="ft">
-<p>لوحة مؤشرات أداء برنامج مكافحة الالتهاب الكبدي الفيروسي (ج) — <span>التجمع الصحي الثاني بالرياض</span> — 2026</p>
-<p style="margin-top:4px">🔄 البيانات تُحدّث تلقائياً كل 5 دقائق</p>
-</footer>
-</div>
-</div>
-
+<div class="tip" id="tip" role="status"></div>
 <script>
-/*
- * =============================================
- *  إعدادات مصدر البيانات
- * =============================================
- *  الطريقة الأساسية: Google Apps Script API
- *  غيّر الرابط التالي برابط النشر الخاص بك
- */
-const API_URL = 'https://script.google.com/macros/s/AKfycbyVzt23lyV1obLcbvW2RlBjT74Fw_FciZrJJ2dwQd79UIVvifA_ZgmiXLRc7s_SmU8Y/exec';
+/* رابط مصدر الأعداد المجمعة. لا يرجع أي بيانات مرضى. */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxLOB5fqXA8BLFGINdtdlnj9znkyCtLiRZE47ke6fyHsVOQsL0l2-LLsUq7ErizIZGE/exec';
 
-/*
- *  الطريقة الاحتياطية: CSV مباشر
- */
-const SHEET_ID = '2PACX-1vSIY1lTu0-qWMciEDaQxmp-a5PQpRtlEbckrCUtcXt8w2na1QW0QE3mwycBzlLvAIJhfgyIF0ZSNIUN';
-const CSV_BASE = 'https://docs.google.com/spreadsheets/d/e/' + SHEET_ID + '/pub?';
-const GIDS = {
-    new: '0', lost: '58691224', negative: '1090418662',
-    previous: '127079155', confirmed: '1301288423', referred: '391257024', treated: '1036112251'
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const T = {
+  new:      { name:'تحت التقصي',       sheet:'البلاغات الجديدة', about:'بلاغات وصلت وما زالت بانتظار اكتمال التقصي أو نتيجة PCR.' },
+  confirmed:{ name:'مؤكدة',             sheet:'البلاغات المؤكدة', about:'حالات تأكدت إصابتها ولم تُحوّل للعلاج بعد.' },
+  referred: { name:'محولة للعلاج',      sheet:'البلاغات المحولة للعلاج', about:'حالات مؤكدة حُوّلت إلى عيادات العلاج.' },
+  treated:  { name:'أتموا العلاج',      sheet:'من أتموا العلاج', about:'حالات أكملت كورس العلاج.' },
+  negative: { name:'سلبية',             sheet:'البلاغات السلبية', about:'بلاغات انتهى فحصها بنتيجة سلبية.' },
+  previous: { name:'إصابات سابقة',      sheet:'إصابات سابقة', about:'حالات مسجلة بإصابة سابقة.' },
+  lost:     { name:'فقد الاتصال',       sheet:'فقد الاتصال', about:'حالات تعذر الوصول إليها وتحتاج متابعة.' },
+  outside:  { name:'خارج التجمع',       sheet:'حالات محولة خارج التجمع', about:'حالات حُوّلت إلى تجمعات أو جهات أخرى.' }
 };
+const ORDER = ['new','confirmed','referred','treated','negative','previous','lost','outside'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf = n => Number(n).toLocaleString('en-US');
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const col = k => `var(--${k})`;
+let D = null, year = '2026', page = 'home';
 
-const PROXIES = [
-    url => url,
-    url => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
-    url => 'https://corsproxy.io/?' + encodeURIComponent(url),
-];
-
-Chart.defaults.color = '#8b9dc3';
-Chart.defaults.font.family = 'Tajawal,sans-serif';
-Chart.defaults.font.size = 12;
-Chart.defaults.plugins.legend.labels.usePointStyle = true;
-const tip = { backgroundColor: '#1a2236', borderColor: 'rgba(255,255,255,.1)', borderWidth: 1, titleColor: '#f0f4f8', bodyColor: '#8b9dc3', rtl: true, textDirection: 'rtl' };
-const moNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-let charts = {};
-let dataMethod = 'none';
-
-/* ===== Apps Script API ===== */
-async function fetchFromAPI() {
-    if (API_URL === 'ضع_رابط_النشر_هنا') throw new Error('API URL not set');
-    const resp = await fetch(API_URL);
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const json = await resp.json();
-    if (json.status !== 'success') throw new Error(json.message || 'API error');
-    dataMethod = 'api';
-    return {
-        newCases: json.new || [], previous: json.previous || [], lost: json.lost || [],
-        negative: json.negative || [], confirmed: json.confirmed || [],
-        referred: json.referred || [], treated: json.treated || []
-    };
+/* ---------- أدوات الرسم ---------- */
+const tipAttr = s => `data-tip="${esc(s)}"`;
+let boxId = 0;
+function box(title, sub, body, rows, cls = '') {
+  const id = 'b' + (++boxId);
+  const tbl = rows ? `<div class="scroll" id="${id}t" hidden><table><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td>${r.slice(1).map(v => `<td class="q">${v === null ? '<span class="hid">أقل من 5</span>' : '<b>' + esc(typeof v === 'number' ? nf(v) : v) + '</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+  return `<section class="box ${cls}"><header><div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ''}</div>${rows ? `<button class="swap" data-swap="${id}" aria-pressed="false">جدول</button>` : ''}</header><div id="${id}c">${body}</div>${tbl}</section>`;
+}
+function hbars(list, color, noPct) {
+  const l = (list || []).filter(x => x[1] !== 0);
+  if (!l.length) return '<p class="none">لا توجد بيانات كافية للعرض.</p>';
+  if (l.length === 1 && l[0][0] === 'أخرى') return `<p class="none">الحالات موزعة على أعداد صغيرة، فلا تُعرض حفاظاً على الخصوصية.</p>`;
+  const max = Math.max(...l.map(x => x[1] || 0), 1), sum = l.reduce((s, x) => s + (x[1] || 0), 0);
+  return `<div class="hb" style="--c:${color || 'var(--main)'}">` + l.map(x => `<span class="l">${esc(x[0])}</span><span class="b" ${tipAttr(x[0] + ': ' + (x[1] === null ? 'أقل من 5' : nf(x[1]) + (noPct ? '' : ' (' + pct(x[1], sum) + '%)')))}><i style="width:${x[1] === null ? 2 : x[1] / max * 100}%${x[0] === 'أخرى' ? ';background:var(--ghost)' : ''}"></i></span><span class="v">${x[1] === null ? '&lt;5' : nf(x[1])}</span>`).join('') + '</div>';
+}
+function split(pair, a, b, ca, cb) {
+  if (!pair) return '<p class="none">العدد صغير، فلا يُعرض التوزيع حفاظاً على الخصوصية.</p>';
+  const s = pair[0] + pair[1];
+  if (!s) return '<p class="none">غير مسجل.</p>';
+  return `<div class="split">${pair[0] ? `<i style="flex:${pair[0]};background:${ca}" ${tipAttr(a + ': ' + nf(pair[0]))}></i>` : ''}${pair[1] ? `<i style="flex:${pair[1]};background:${cb}" ${tipAttr(b + ': ' + nf(pair[1]))}></i>` : ''}</div>
+  <div class="keys"><span style="--c:${ca}">${a} <b>${pct(pair[0], s)}%</b></span><span style="--c:${cb}">${b} <b>${pct(pair[1], s)}%</b></span></div>`;
+}
+function ticks(max) { const st = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find(x => max / x <= 5) || Math.ceil(max / 5); return { st, n: Math.max(Math.ceil(max / st), 2) }; }
+/* أعمدة شهرية، ومعها خط السنة الأخرى للمقارنة */
+function months(vals, color, other, otherName, name, wide) {
+  wide = wide && innerWidth > 820;
+  const W = wide ? 1180 : 760, H = wide ? 290 : 300, t = 14, b = 30, L = 34, step = (W - L) / 12;
+  const tk = ticks(Math.max(...vals, ...(other || [0]))), top = tk.st * tk.n, y = v => t + (H - t - b) * (1 - v / top);
+  const x = i => W - L - step * (i + .5);             // يبدأ يناير من اليمين
+  let g = '';
+  for (let i = 0; i <= tk.n; i++) { const v = tk.st * i; g += `<line x1="0" x2="${W - L}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text class="t2" x="${W - L + 8}" y="${y(v) + 5}" font-size="13" text-anchor="start" direction="ltr">${nf(v)}</text>`; }
+  const bw = Math.min(24, step * .5), peak = vals.indexOf(Math.max(...vals));
+  const bars = vals.map((v, i) => {
+    const h = Math.max(H - b - y(v), 0), r = Math.min(4, h), x0 = x(i) - bw / 2, y0 = y(v);
+    const p = v ? `<path d="M${x0},${H - b}V${y0 + r}Q${x0},${y0} ${x0 + r},${y0}H${x0 + bw - r}Q${x0 + bw},${y0} ${x0 + bw},${y0 + r}V${H - b}Z" fill="${color}"/>` : '';
+    return `<g ${tipAttr(MONTHS[i] + ': ' + nf(v) + (other ? (/^\d/.test(otherName) ? '، وفي ' : '، ') + otherName + ': ' + nf(other[i]) : ''))}><rect x="${x(i) - step / 2}" y="${t}" width="${step}" height="${H - t - b}" fill="transparent"/>${p}${i === peak && v ? `<text class="n" x="${x(i)}" y="${y0 - 6}" font-size="14" text-anchor="middle">${nf(v)}</text>` : ''}</g><text class="t2" x="${x(i)}" y="${H - 8}" font-size="13" text-anchor="middle">${MONTHS[i]}</text>`;
+  }).join('');
+  const line = other ? `<polyline points="${other.map((v, i) => x(i) + ',' + y(v)).join(' ')}" fill="none" stroke="var(--ghost)" stroke-width="2" stroke-linejoin="round" pointer-events="none"/>` : '';
+  const keys = other ? `<div class="keys" style="margin-top:8px"><span style="--c:${color}">${name}</span><span style="--c:var(--ghost)">${otherName}</span></div>` : '';
+  return `<div class="wide"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="التوزيع الشهري">${g}${bars}${line}</svg></div>${keys}`;
 }
 
-/* ===== CSV Fallback ===== */
-function getSheetURL(gid) { return CSV_BASE + 'gid=' + gid + '&single=true&output=csv'; }
-
-async function fetchWithProxy(url, proxyFn) {
-    const finalUrl = proxyFn(url);
-    const resp = await fetch(finalUrl, { redirect: 'follow' });
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const text = await resp.text();
-    if (text.includes('<!DOCTYPE') || text.includes('<html')) throw new Error('Got HTML');
-    return text;
+/* ---------- مسار الرعاية ---------- */
+/* المحولة خارج التجمع تُعرض عدداً فقط، ولا تدخل في مقام النسب */
+const inside = y => y.total - (y.tabs.outside ? y.tabs.outside.n : 0);
+function pathway(y) {
+  const n = k => y.tabs[k] ? y.tabs[k].n : 0;
+  const conf = n('confirmed') + n('referred') + n('treated');
+  const mid = [['conf', 'إصابة مؤكدة', conf, 'confirmed', 'confirmed']].concat(['new', 'negative', 'previous', 'outside', 'lost'].filter(k => y.tabs[k]).map(k => [k, T[k].name, n(k), k, k]));
+  const W = 1120, slot = 52, gap = 12, total = y.total || 1, own = inside(y) || 1, out0 = y.total - inside(y), share = m => m[0] === 'outside' ? '' : ` (${pct(m[2], own)}%)`, scale = 300 / total;
+  const hh = v => v ? Math.max(v * scale, 3) : 0;
+  let yy = 10; const pos = {};
+  mid.forEach(m => { const h = hh(m[2]); pos[m[0]] = { y: yy, h }; yy += Math.max(h, slot) + gap; });
+  const H = yy, sumH = mid.reduce((s, m) => s + hh(m[2]), 0), src0 = (H - sumH) / 2;
+  const X0 = W - 16, X1 = 600, X2 = 210, nw = 14;
+  const band = (xa, ya, xb, yb, h, c) => { const c1 = (xa + xb) / 2; return `<path class="band" fill="${c}" d="M${xa},${ya}C${c1},${ya} ${c1},${yb} ${xb},${yb}V${yb + h}C${c1},${yb + h} ${c1},${ya + h} ${xa},${ya + h}Z"/>`; };
+  let sy = src0, out = '', leafOut = '';
+  mid.forEach(m => {
+    const p = pos[m[0]];
+    if (p.h) out += `<g class="go" tabindex="0" role="link" data-go="${m[4]}" ${tipAttr(m[1] + ': ' + nf(m[2]) + (m[0] === 'outside' ? '، خارج حساب النسب' : ' (' + pct(m[2], own) + '% من بلاغات التجمع)'))}>${band(X0 - nw, sy, X1 + nw, p.y, p.h, col(m[3]))}<rect x="${X1}" y="${p.y}" width="${nw}" height="${p.h}" rx="3" fill="${col(m[3])}"/>
+      <text direction="rtl" x="${X1 - 14}" y="${p.y + Math.max(p.h / 2, 12) - 2}" font-size="17" font-weight="600" text-anchor="start">${m[1]}</text><text direction="rtl" x="${X1 - 14}" y="${p.y + Math.max(p.h / 2, 12) + 20}" font-size="15" class="t2" text-anchor="start"><tspan class="n">${nf(m[2])}</tspan>${share(m)}</text></g>`;
+    sy += p.h;
+  });
+  const leaves = ['confirmed', 'referred', 'treated'].map(k => [k, k === 'confirmed' ? 'بانتظار التحويل' : T[k].name, n(k)]);
+  let ly = 10, cy = pos.conf.y;
+  leaves.forEach(l => {
+    const h = hh(l[2]); if (!h) return;
+    leafOut += `<g class="go" tabindex="0" role="link" data-go="${l[0]}" ${tipAttr(l[1] + ': ' + nf(l[2]) + ' (' + pct(l[2], conf) + '% من المؤكدة)')}>${band(X1, cy, X2 + nw, ly, h, col(l[0]))}<rect x="${X2}" y="${ly}" width="${nw}" height="${h}" rx="3" fill="${col(l[0])}"/>
+      <text direction="rtl" x="${X2 - 14}" y="${ly + Math.max(h / 2, 12) - 2}" font-size="17" font-weight="600" text-anchor="start">${l[1]}</text><text direction="rtl" x="${X2 - 14}" y="${ly + Math.max(h / 2, 12) + 20}" font-size="15" class="t2" text-anchor="start"><tspan class="n">${nf(l[2])}</tspan> (${pct(l[2], conf)}%)</text></g>`;
+    cy += h; ly += Math.max(h, slot) + gap;
+  });
+  const HH = Math.max(H, ly);
+  const steps = mid.slice(1).map(m => [m[1], m[2], m[4]]);
+  return `<section class="path"><h3>رحلة البلاغ من وصوله إلى إتمام العلاج</h3><p>عرض كل مسار يساوي عدد حالاته. اضغط أي مسار لفتح صفحته.${out0 ? ` النسب من ${nf(own)} بلاغاً داخل التجمع، بعد استبعاد ${nf(out0)} محولة خارجه.` : ''}</p>
+    <svg viewBox="0 0 ${W} ${HH}" role="group" aria-label="مسار الرعاية">${leafOut}${out}<rect x="${X0 - nw}" y="${src0}" width="${nw}" height="${sumH}" rx="3" fill="var(--ink)"/>
+    <text direction="rtl" x="${X0}" y="${src0 - 34}" font-size="16" class="t2" text-anchor="start">كل البلاغات</text><text class="n" direction="ltr" x="${X0}" y="${src0 - 8}" font-size="24" text-anchor="end">${nf(y.total)}</text></svg>
+    <div class="steps">${hbars([['كل البلاغات', y.total], ['إصابة مؤكدة', conf], ['محولة للعلاج', n('referred')], ['أتموا العلاج', n('treated')]].concat(steps.map(s => [s[0], s[1]])), null, true)}</div></section>`;
 }
 
-async function fetchCSV(gid) {
-    const url = getSheetURL(gid);
-    for (let i = 0; i < PROXIES.length; i++) {
-        try {
-            const text = await fetchWithProxy(url, PROXIES[i]);
-            return new Promise(resolve => {
-                Papa.parse(text, {
-                    header: true, skipEmptyLines: true,
-                    complete: r => resolve(r.data.filter(row => {
-                        const f = Object.values(row)[0];
-                        return f && f.toString().trim() !== '' && !isNaN(parseFloat(f));
-                    }))
-                });
-            });
-        } catch (e) { continue; }
-    }
-    throw new Error('CSV fetch failed');
+/* ---------- الصفحات ---------- */
+const otherYear = () => year === '2026' ? '2025' : '2026';
+function head(title, sub) {
+  const d = new Date(D.generated);
+  return `<div class="top"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div><div class="stamp">آخر تحديث<br>${isNaN(d) ? '' : d.toLocaleString('ar-SA-u-ca-gregory-nu-latn', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Riyadh' })}</div></div>`;
 }
-
-async function fetchFromCSV() {
-    if (typeof Papa === 'undefined') await loadScript('https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js');
-    const [newCases, previous, lost, negative, confirmed, referred, treated] = await Promise.all([
-        fetchCSV(GIDS.new), fetchCSV(GIDS.previous), fetchCSV(GIDS.lost), fetchCSV(GIDS.negative),
-        fetchCSV(GIDS.confirmed), fetchCSV(GIDS.referred), fetchCSV(GIDS.treated)
-    ]);
-    dataMethod = 'csv';
-    return { newCases, previous, lost, negative, confirmed, referred, treated };
+const shown = l => l && l.length && !(l.length === 1 && l[0][0] === 'أخرى');
+function people(p) {
+  if (!p.age) return box('خصائص الحالات', '', '<p class="none">العدد أقل من 10، فلا يُعرض التوزيع حفاظاً على الخصوصية.</p>', null, 'w12');
+  const age = p.age.length > 1, city = shown(p.cities), gender = p.sex || p.nat, parts = [gender, age, city].filter(Boolean).length, cls = parts === 1 ? 'w12' : parts === 2 ? 'w6' : '';
+  if (!parts) return box('خصائص الحالات', '', '<p class="none">العدد صغير، فلا يُعرض التوزيع حفاظاً على الخصوصية.</p>', null, 'w12');
+  const part = (name, v, a, b) => v ? `<div><h4>${name}</h4>${split(v, a, b, 'var(--main)', 'var(--ghost)')}</div>` : '';
+  return (gender ? box(p.sex && p.nat ? 'الجنس والجنسية' : p.sex ? 'الجنس' : 'الجنسية', '', `<div class="stack">${part(p.sex && p.nat ? 'الجنس' : '', p.sex, 'ذكر', 'أنثى')}${part(p.sex && p.nat ? 'الجنسية' : '', p.nat, 'سعودي', 'غير سعودي')}</div>`,
+      (p.sex ? [['ذكر', p.sex[0]], ['أنثى', p.sex[1]]] : []).concat(p.nat ? [['سعودي', p.nat[0]], ['غير سعودي', p.nat[1]]] : []), cls) : '')
+    + (age ? box('الفئة العمرية', 'بالسنوات', hbars(p.age), p.age, cls) : '') + (city ? box('المدينة', '', hbars(p.cities), p.cities, cls) : '');
 }
-
-function loadScript(src) {
-    return new Promise((resolve, reject) => {
-        const s = document.createElement('script'); s.src = src;
-        s.onload = resolve; s.onerror = reject; document.head.appendChild(s);
-    });
+/* تنبيه عملي: البلاغات المفتوحة من مدة طويلة */
+function waiting(y, link) {
+  const w = y.workflow && y.workflow.wait.find(x => x[0] === 'أكثر من 90 يوم');
+  return w && w[1] ? `<p class="note"><b>${nf(w[1])} من ${nf(y.tabs.new.n)}</b> بلاغاً تحت التقصي مضى عليها أكثر من 90 يوماً دون نتيجة.${link ? ' <button class="txt" data-go="new">افتح صفحة تحت التقصي</button>' : ''}</p>` : '';
 }
-
-/* ===== Data Processing ===== */
-function countRows(d) { return d.length; }
-function getGender(d) { let m = 0, f = 0; d.forEach(r => { const g = (r['الجنس'] || '').toString().trim(); if (g === 'ذكر') m++; else if (g === 'انثى' || g === 'أنثى') f++; }); return { male: m, female: f }; }
-function getNationality(d) { let s = 0, n = 0; d.forEach(r => { const v = (r['الجنسية'] || '').toString().trim(); if (v === 'السعودية') s++; else if (v) n++; }); return { saudi: s, nonSaudi: n }; }
-function getAgeGroups(d) { const g = [0, 0, 0, 0, 0]; d.forEach(r => { const a = parseFloat(r['العمر']); if (isNaN(a)) return; if (a < 20) g[0]++; else if (a < 40) g[1]++; else if (a < 60) g[2]++; else if (a < 80) g[3]++; else g[4]++; }); return g; }
-function getCities(d) { const c = {}; d.forEach(r => { const v = (r['المدينة'] || '').toString().trim(); if (v) c[v] = (c[v] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]); }
-function getMonthly(d) { const m = new Array(12).fill(0); d.forEach(r => { const v = r['التاريخ']; if (!v) return; const p = new Date(v); if (!isNaN(p)) { const mo = p.getMonth(); if (mo >= 0 && mo < 12) m[mo]++; } }); return m; }
-function getHospitals(d) { const h = {}; d.forEach(r => { let n = (r['المبلغة من'] || '').toString().trim(); if (!n) return; h[n] = (h[n] || 0) + 1; }); return Object.entries(h).sort((a, b) => b[1] - a[1]); }
-function pct(a, b) { return b ? ((a / b) * 100).toFixed(1) + '%' : '0%'; }
-function pctNum(a, b) { return b ? parseFloat(((a / b) * 100).toFixed(1)) : 0; }
-function animateNum(el, target) { if (!el) return; let c = 0; const inc = Math.max(1, Math.ceil(target / 35)); const t = setInterval(() => { c += inc; if (c >= target) { c = target; clearInterval(t); } el.textContent = c; }, 30); }
-function destroyCharts() { Object.values(charts).forEach(c => { if (c && c.destroy) c.destroy(); }); charts = {}; }
-
-function showMethod() {
-    const info = document.getElementById('methodInfo');
-    if (dataMethod === 'api') {
-        info.innerHTML = '<span class="tag tag-ok">✅ Apps Script API</span> البيانات تُسحب مباشرة عبر API خاص — اتصال مستقر';
-    } else if (dataMethod === 'csv') {
-        info.innerHTML = '<span class="tag tag-fallback">⚠️ وضع احتياطي</span> البيانات تُسحب عبر CSV — يُنصح بتفعيل Apps Script API';
-    }
-    info.style.display = 'flex';
+function home() {
+  const y = D.years[year], o = D.years[otherYear()], n = k => y.tabs[k] ? y.tabs[k].n : 0;
+  const c = pcrStats(y), conf = n('confirmed') + n('referred') + n('treated');
+  const R = [
+    ['اكتمال فحص PCR', c.done, c.base, 'confirmed', 'صدرت نتيجتها، من البلاغات المطلوب فحصها'],
+    ['الربط بالعلاج', n('referred') + n('treated'), conf, 'referred', 'محولة أو أتمت العلاج، من المؤكدة'],
+    ['إتمام العلاج', n('treated'), n('referred') + n('treated'), 'treated', 'أتمت العلاج، من المحولة للعلاج'],
+    ['فقد الاتصال', c.lost, c.base, 'lost', 'تعذر الوصول إليها، من البلاغات المطلوب فحصها']];
+  return head('نظرة عامة ' + year, 'كل بلاغات التهاب الكبد (ج) المسجلة خلال السنة، حسب آخر مرحلة وصلت لها.') + pathway(y) + waiting(y, true)
+    + `<section class="rates" aria-label="المؤشرات الرئيسية">${R.map(r => `<div class="rate" style="--c:${col(r[3])}"><b>${r[0]}</b><span class="num">${pct(r[1], r[2])}%</span><div class="meter"><i style="width:${pct(r[1], r[2])}%"></i></div><small>${nf(r[1])} من ${nf(r[2])}. ${r[4]}</small></div>`).join('')}</section>`
+    + `<div class="grid">${box('البلاغات حسب الشهر', y.all.undated ? nf(y.all.undated) + ' بلاغ بدون تاريخ واضح، غير ظاهر هنا' : '', months(y.all.monthly, 'var(--main)', o && o.all.monthly, otherYear(), year), MONTHS.map((m, i) => [m, y.all.monthly[i]]), 'w8')}${box('أعلى الجهات المبلّغة', '', hbars(y.all.from), y.all.from)}${people(y.all)}</div>` + foot();
 }
-
-function renderDashboard(data) {
-    const { newCases, previous, lost, negative, confirmed, referred, treated } = data;
-    const nNew = countRows(newCases), nPrev = countRows(previous), nLost = countRows(lost);
-    const nNeg = countRows(negative), nConf = countRows(confirmed), nRef = countRows(referred), nTreat = countRows(treated);
-    const totalConfirmed = nConf + nRef + nTreat;
-    const allData = [...newCases, ...previous, ...lost, ...negative, ...confirmed, ...referred, ...treated];
-    const total = allData.length;
-    destroyCharts();
-
-    document.getElementById('kpiSection').innerHTML = `
-    <div class="kc k1 anim"><div class="ki">📊</div><div class="kl">إجمالي البلاغات</div><div class="kv" id="kvTotal">0</div><div class="ks">جميع الحالات المبلّغة 2026</div></div>
-    <div class="kc k2 anim"><div class="ki">🔬</div><div class="kl">الحالات المؤكدة (PCR+)</div><div class="kv" id="kvConf">0</div><div class="ks"><span class="kp" style="background:var(--bld);color:var(--bl)">${pct(nConf, total)}</span> من إجمالي البلاغات</div></div>
-    <div class="kc k3 anim"><div class="ki">✅</div><div class="kl">الحالات السلبية</div><div class="kv" id="kvNeg">0</div><div class="ks"><span class="kp" style="background:var(--gnd);color:var(--gn)">${pct(nNeg, total)}</span> ليست حالة</div></div>
-    <div class="kc k4 anim"><div class="ki">🏥</div><div class="kl">المحولة للعلاج</div><div class="kv" id="kvRef">0</div><div class="ks"><span class="kp" style="background:var(--amd);color:var(--am)">${pct(nRef, totalConfirmed)}</span> من المؤكدة</div></div>
-    <div class="kc k5 anim"><div class="ki">💊</div><div class="kl">أتموا العلاج</div><div class="kv" id="kvTreat">0</div><div class="ks"><span class="kp" style="background:var(--cyd);color:var(--cy)">${pct(nTreat, totalConfirmed)}</span> من المؤكدة</div></div>
-    <div class="kc k6 anim"><div class="ki">📵</div><div class="kl">فقد الاتصال</div><div class="kv" id="kvLost">0</div><div class="ks"><span class="kp" style="background:var(--rdd);color:var(--rd)">${pct(nLost, total)}</span> يحتاج متابعة</div></div>
-    <div class="kc k7 anim"><div class="ki">📁</div><div class="kl">إصابات سابقة</div><div class="kv" id="kvPrev">0</div><div class="ks">حالات تعافت سابقاً</div></div>
-    <div class="kc k8 anim"><div class="ki">⏳</div><div class="kl">تحت التقصي (جديدة)</div><div class="kv" id="kvNew">0</div><div class="ks">بانتظار نتائج PCR</div></div>`;
-    setTimeout(() => { animateNum(document.getElementById('kvTotal'), total); animateNum(document.getElementById('kvConf'), nConf); animateNum(document.getElementById('kvNeg'), nNeg); animateNum(document.getElementById('kvRef'), nRef); animateNum(document.getElementById('kvTreat'), nTreat); animateNum(document.getElementById('kvLost'), nLost); animateNum(document.getElementById('kvPrev'), nPrev); animateNum(document.getElementById('kvNew'), nNew); }, 100);
-
-    const confNumerator = totalConfirmed + nNeg + nPrev;
-    const confRate = pctNum(confNumerator, total), refRate = pctNum(nRef + nTreat, totalConfirmed), treatRate = pctNum(nTreat, nRef + nTreat), lostRate = pctNum(nLost, total);
-    document.getElementById('gaugeSection').innerHTML = `
-    <div class="gc anim"><h3>معدل التأكيد</h3><div class="gw"><canvas id="g1"></canvas><div class="gval" style="color:var(--bl)">${Math.round(confRate)}%</div></div><div class="gd">نسبة المفحوصين من إجمالي البلاغات</div></div>
-    <div class="gc anim"><h3>معدل التحويل للعلاج</h3><div class="gw"><canvas id="g2"></canvas><div class="gval" style="color:var(--am)">${Math.round(refRate)}%</div></div><div class="gd">نسبة المحولة وأتموا العلاج من المؤكدة</div></div>
-    <div class="gc anim"><h3>معدل إتمام العلاج</h3><div class="gw"><canvas id="g3"></canvas><div class="gval" style="color:var(--cy)">${Math.round(treatRate)}%</div></div><div class="gd">نسبة أتموا العلاج من المحولة</div></div>
-    <div class="gc anim"><h3>معدل فقد المتابعة</h3><div class="gw"><canvas id="g4"></canvas><div class="gval" style="color:var(--rd)">${Math.round(lostRate)}%</div></div><div class="gd">نسبة فقد الاتصال</div></div>`;
-    function mkG(id, v, c) { charts['_g' + id] = new Chart(document.getElementById(id), { type: 'doughnut', data: { datasets: [{ data: [Math.min(v, 100), Math.max(100 - v, 0)], backgroundColor: [c, 'rgba(255,255,255,.04)'], borderWidth: 0, borderRadius: 6 }] }, options: { cutout: '78%', responsive: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, rotation: -90, circumference: 180, animation: { animateRotate: true, duration: 1500 } } }); }
-    mkG('g1', confRate, '#3b82f6'); mkG('g2', refRate, '#f59e0b'); mkG('g3', treatRate, '#22d3ee'); mkG('g4', lostRate, '#ef4444');
-
-    document.getElementById('funnelSection').innerHTML = `
-    <div class="fn-t">🔄 مسار الرعاية — من البلاغ إلى التعافي</div>
-    <div class="fn-s">
-    <div class="fn-i"><div class="fn-b" style="background:linear-gradient(135deg,var(--em),#0fa);height:70px" id="fnTotal">0</div><div class="fn-l">إجمالي البلاغات</div></div>
-    <div class="fn-a">◀</div>
-    <div class="fn-i"><div class="fn-b" style="background:linear-gradient(135deg,var(--bl),var(--pr));height:62px" id="fnConf">0</div><div class="fn-l">مؤكدة PCR+</div><div class="fn-r">${pct(totalConfirmed, total)}</div></div>
-    <div class="fn-a">◀</div>
-    <div class="fn-i"><div class="fn-b" style="background:linear-gradient(135deg,var(--am),#fb923c);height:54px" id="fnRef">0</div><div class="fn-l">محولة للعلاج</div><div class="fn-r">${pct(nRef + nTreat, totalConfirmed)}</div></div>
-    <div class="fn-a">◀</div>
-    <div class="fn-i"><div class="fn-b" style="background:linear-gradient(135deg,var(--cy),var(--em));height:46px" id="fnTreat">0</div><div class="fn-l">أتموا العلاج</div><div class="fn-r">${pct(nTreat, nRef + nTreat)}</div></div>
-    </div>`;
-    setTimeout(() => { animateNum(document.getElementById('fnTotal'), total); animateNum(document.getElementById('fnConf'), totalConfirmed); animateNum(document.getElementById('fnRef'), nRef); animateNum(document.getElementById('fnTreat'), nTreat); }, 200);
-
-    const gender = getGender(allData), nat = getNationality(allData), ages = getAgeGroups(allData);
-    const citiesArr = getCities(allData), topCities = citiesArr.slice(0, 6);
-    const otherCities = citiesArr.slice(6).reduce((s, c) => s + c[1], 0);
-    const monthNeg = getMonthly(negative), monthNew = getMonthly(newCases), monthRef = getMonthly(referred);
-    const hospAll = getHospitals(allData), topHosp = hospAll.slice(0, 6);
-    const otherHosp = hospAll.slice(6).reduce((s, h) => s + h[1], 0);
-
-    document.getElementById('chartsSection').innerHTML = `
-    <div class="cc fw anim"><div class="ch"><h3><span class="dot" style="background:var(--em)"></span> التوزيع الشهري — 2026</h3></div><div class="ccn" style="height:300px"><canvas id="c1"></canvas></div></div>
-    <div class="cc anim"><div class="ch"><h3><span class="dot" style="background:var(--bl)"></span> التوزيع حسب الجنس</h3></div><div class="ccn" style="height:280px"><canvas id="c2"></canvas></div></div>
-    <div class="cc anim"><div class="ch"><h3><span class="dot" style="background:var(--pr)"></span> التوزيع حسب الجنسية</h3></div><div class="ccn" style="height:280px"><canvas id="c3"></canvas></div></div>
-    <div class="cc anim"><div class="ch"><h3><span class="dot" style="background:var(--am)"></span> الفئة العمرية</h3></div><div class="ccn" style="height:280px"><canvas id="c4"></canvas></div></div>
-    <div class="cc anim"><div class="ch"><h3><span class="dot" style="background:var(--cy)"></span> التوزيع حسب المدينة</h3></div><div class="ccn" style="height:280px"><canvas id="c5"></canvas></div></div>
-    <div class="cc anim"><div class="ch"><h3><span class="dot" style="background:var(--pk)"></span> توزيع الحالات</h3></div><div class="ccn" style="height:280px"><canvas id="c6"></canvas></div></div>
-    <div class="cc anim"><div class="ch"><h3><span class="dot" style="background:var(--lm)"></span> أعلى الجهات المبلّغة</h3></div><div class="ccn" style="height:280px"><canvas id="c7"></canvas></div></div>`;
-
-    charts.c1 = new Chart(document.getElementById('c1'), { type: 'bar', data: { labels: moNames, datasets: [{ label: 'سلبية', data: monthNeg, backgroundColor: 'rgba(16,185,129,.7)', borderRadius: 4, order: 2 }, { label: 'جديدة', data: monthNew, backgroundColor: 'rgba(244,114,182,.7)', borderRadius: 4, order: 3 }, { label: 'محولة للعلاج', data: monthRef, type: 'line', borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,.1)', tension: .4, pointRadius: 4, pointBackgroundColor: '#f59e0b', fill: true, order: 1 }] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, scales: { x: { grid: { display: false }, stacked: true }, y: { grid: { color: 'rgba(255,255,255,.03)' }, stacked: true, beginAtZero: true } }, plugins: { legend: { position: 'top' }, tooltip: tip } } });
-    charts.c2 = new Chart(document.getElementById('c2'), { type: 'doughnut', data: { labels: ['ذكر', 'أنثى'], datasets: [{ data: [gender.male, gender.female], backgroundColor: ['rgba(59,130,246,.8)', 'rgba(244,114,182,.8)'], borderWidth: 0, borderRadius: 4, spacing: 3 }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' }, tooltip: tip } } });
-    charts.c3 = new Chart(document.getElementById('c3'), { type: 'doughnut', data: { labels: ['سعودي', 'غير سعودي'], datasets: [{ data: [nat.saudi, nat.nonSaudi], backgroundColor: ['rgba(0,229,160,.8)', 'rgba(167,139,250,.8)'], borderWidth: 0, borderRadius: 4, spacing: 3 }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' }, tooltip: tip } } });
-    charts.c4 = new Chart(document.getElementById('c4'), { type: 'bar', data: { labels: ['أقل من 20', '20-39', '40-59', '60-79', '80+'], datasets: [{ data: ages, backgroundColor: ['rgba(163,230,53,.7)', 'rgba(34,211,238,.7)', 'rgba(59,130,246,.7)', 'rgba(245,158,11,.7)', 'rgba(239,68,68,.7)'], borderRadius: 6, borderSkipped: false }] }, options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', scales: { x: { grid: { color: 'rgba(255,255,255,.03)' }, beginAtZero: true }, y: { grid: { display: false } } }, plugins: { legend: { display: false }, tooltip: tip } } });
-    const cityLabels = [...topCities.map(c => c[0])]; if (otherCities > 0) cityLabels.push('أخرى');
-    const cityData = [...topCities.map(c => c[1])]; if (otherCities > 0) cityData.push(otherCities);
-    charts.c5 = new Chart(document.getElementById('c5'), { type: 'bar', data: { labels: cityLabels, datasets: [{ data: cityData, backgroundColor: 'rgba(0,229,160,.65)', borderRadius: 6, borderSkipped: false }] }, options: { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(255,255,255,.03)' }, beginAtZero: true } }, plugins: { legend: { display: false }, tooltip: tip } } });
-    charts.c6 = new Chart(document.getElementById('c6'), { type: 'polarArea', data: { labels: ['سلبية', 'مؤكدة', 'محولة للعلاج', 'أتموا العلاج', 'فقد اتصال', 'تحت التقصي', 'إصابات سابقة'], datasets: [{ data: [nNeg, totalConfirmed, nRef, nTreat, nLost, nNew, nPrev], backgroundColor: ['rgba(16,185,129,.7)', 'rgba(59,130,246,.7)', 'rgba(245,158,11,.7)', 'rgba(34,211,238,.7)', 'rgba(239,68,68,.7)', 'rgba(244,114,182,.7)', 'rgba(167,139,250,.7)'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { r: { grid: { color: 'rgba(255,255,255,.03)' }, ticks: { display: false } } }, plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } }, tooltip: tip } } });
-    const hospLabels = [...topHosp.map(h => h[0])]; if (otherHosp > 0) hospLabels.push('أخرى');
-    const hospData = [...topHosp.map(h => h[1])]; if (otherHosp > 0) hospData.push(otherHosp);
-    const hospColors = ['rgba(59,130,246,.75)', 'rgba(0,229,160,.75)', 'rgba(245,158,11,.75)', 'rgba(167,139,250,.75)', 'rgba(34,211,238,.75)', 'rgba(244,114,182,.75)', 'rgba(100,116,139,.5)'];
-    charts.c7 = new Chart(document.getElementById('c7'), { type: 'bar', data: { labels: hospLabels, datasets: [{ data: hospData, backgroundColor: hospColors.slice(0, hospLabels.length), borderRadius: 6, borderSkipped: false }] }, options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', scales: { x: { grid: { color: 'rgba(255,255,255,.03)' }, beginAtZero: true }, y: { grid: { display: false } } }, plugins: { legend: { display: false }, tooltip: tip } } });
-
-    // Table
-    const hospBySheet = {};
-    function countForHosp(sheet, key) { sheet.forEach(r => { let n = (r['المبلغة من'] || '').toString().trim(); if (!n) return; if (!hospBySheet[n]) hospBySheet[n] = { total: 0, confirmed: 0, negative: 0, referred: 0, treated: 0, lost: 0 }; hospBySheet[n][key]++; hospBySheet[n].total++; }); }
-    countForHosp(newCases, 'newCase'); countForHosp(previous, 'previous'); countForHosp(lost, 'lost'); countForHosp(negative, 'negative'); countForHosp(confirmed, 'confirmed'); countForHosp(referred, 'referred'); countForHosp(treated, 'treated');
-    Object.values(hospBySheet).forEach(h => { h.confirmed = (h.confirmed || 0) + (h.referred || 0) + (h.treated || 0); });
-    const sortedHosp = Object.entries(hospBySheet).sort((a, b) => b[1].total - a[1].total).slice(0, 10);
-    let tHTML = '<h3>📋 ملخص البلاغات حسب الجهة المبلّغة</h3><table><thead><tr><th>#</th><th>الجهة</th><th>إجمالي</th><th>مؤكدة</th><th>سلبية</th><th>محولة</th><th>أتموا العلاج</th><th>فقد اتصال</th></tr></thead><tbody>';
-    sortedHosp.forEach((h, i) => { tHTML += `<tr><td>${i + 1}</td><td>${h[0]}</td><td style="font-weight:700;color:var(--em)">${h[1].total}</td><td>${h[1].confirmed}</td><td>${h[1].negative || 0}</td><td>${h[1].referred || 0}</td><td>${h[1].treated || 0}</td><td style="color:var(--rd)">${h[1].lost || 0}</td></tr>`; });
-    tHTML += '</tbody></table>';
-    document.getElementById('tableSection').innerHTML = tHTML;
+function tab(k) {
+  const y = D.years[year], p = y.tabs[k], o = D.years[otherYear()], op = o && o.tabs[k], t = T[k];
+  const diff = op ? p.n - op.n : null;
+  let h = head(t.name + ' ' + year, t.about) + `<div class="lead"><div><span>عدد الحالات</span><span class="num" style="color:var(--ink)">${nf(p.n)}</span></div><div class="mid"><span>${k !== 'outside' && y.tabs.outside ? 'من بلاغات التجمع' : 'من كل البلاغات'}</span><span class="num" style="color:var(--ink)">${pct(p.n, k === 'outside' ? y.total : inside(y))}%</span></div>${op ? `<div class="mid"><span>في ${otherYear()}</span><span class="num" style="color:var(--ink)">${nf(op.n)}</span></div><div class="mid"><span>الفرق</span><span class="num" style="color:var(--ink)" dir="ltr">${diff > 0 ? '+' : ''}${nf(diff)}</span></div>` : ''}</div>`;
+  if (k === 'new') h += waiting(y);
+  if (!p.n) return h + '<p class="none">لا توجد حالات مسجلة في هذه الصفحة.</p>' + foot();
+  h += '<div class="grid">';
+  if (k === 'new' && y.workflow) {
+    const w = y.workflow;
+    h += box('المرحلة الحالية', 'آخر مرحلة وصلت لها الحالة', hbars(w.stages, col(k)), w.stages) + box('مدة الانتظار', 'منذ وصول البلاغ', hbars(w.wait, col(k)), w.wait) + box('الأولوية', '', hbars(w.priority, col(k)), w.priority);
+    if (w.next.length) h += box('الإجراء التالي المطلوب', '', hbars(w.next, col(k)), w.next, 'w12');
+  }
+  h += box('حسب الشهر', p.undated ? nf(p.undated) + ' حالة بدون تاريخ واضح' : 'حسب تاريخ البلاغ', months(p.monthly, col(k), op && op.monthly, otherYear(), year, !shown(p.from)), MONTHS.map((m, i) => [m, p.monthly[i]]), shown(p.from) ? 'w8' : 'w12');
+  h += shown(p.from) ? box('الجهة المبلّغة', '', hbars(p.from, col(k)), p.from) : '';
+  h += people(p);
+  if (shown(p.to)) h += box('الجهة المرسل إليها', '', hbars(p.to, col(k)), p.to, 'w12');
+  return h + '</div>' + foot();
 }
-
-/* ===== Main Loader ===== */
-async function loadAllData() {
-    document.getElementById('loading').style.display = 'flex';
-    document.getElementById('dashboard').style.display = 'none';
-
-    // Try API first
-    try {
-        const data = await fetchFromAPI();
-        document.getElementById('loading').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'block';
-        document.getElementById('lastUpdate').textContent = new Date().toLocaleString('ar-SA', { dateStyle: 'short', timeStyle: 'short' });
-        showMethod();
-        renderDashboard(data);
-        return;
-    } catch (e) { console.log('API unavailable:', e.message); }
-
-    // Fallback to CSV
-    try {
-        const data = await fetchFromCSV();
-        document.getElementById('loading').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'block';
-        document.getElementById('lastUpdate').textContent = new Date().toLocaleString('ar-SA', { dateStyle: 'short', timeStyle: 'short' });
-        showMethod();
-        renderDashboard(data);
-        return;
-    } catch (e) { console.log('CSV failed:', e.message); }
-
-    // Both failed
-    document.getElementById('loading').innerHTML = `
-    <p style="color:var(--rd);font-size:16px">❌ تعذر تحميل البيانات</p>
-    <p style="color:var(--t2);font-size:13px;margin-top:8px;max-width:600px;text-align:center;line-height:1.8">
-    <strong>الحل:</strong> فعّل سكربت Apps Script API<br>
-    1. افتح Google Sheets ← الإضافات ← Apps Script<br>
-    2. الصق كود السكربت المرفق<br>
-    3. انشره كتطبيق ويب<br>
-    4. ضع رابط النشر في المتغير API_URL
-    </p>
-    <br><span class="bdg bdg-ref" onclick="loadAllData()">🔄 إعادة المحاولة</span>`;
+/* نتائج PCR محسوبة من تبويبات جدول الحالات الرئيسي. لا تدخل فيها الإصابات السابقة ولا المحولة خارج التجمع. */
+function pcrStats(y) {
+  const n = k => y.tabs[k] ? y.tabs[k].n : 0, pos = n('confirmed') + n('referred') + n('treated'), neg = n('negative');
+  return { pos, neg, done: pos + neg, open: n('new'), lost: n('lost'), base: pos + neg + n('new') + n('lost') };
 }
-
-loadAllData();
-setInterval(loadAllData, 5 * 60 * 1000);
-
-/* ===== PCR Pipeline Tracker ===== */
-// ضع معرّف جدول تتبع PCR هنا (النشر كـ CSV)
-const PCR_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQjROVUIA6DgQ73rxfqktPCOBlclfE0z_F9aI6NXsxDpFVpAFw4r-lBltK8RjXHbSZbiInY-NassmmU/pub?output=csv';
-
-let pcrCharts = {};
-
-async function loadPCRData() {
-    try {
-        if (typeof Papa === 'undefined') await loadScript('https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js');
-        const resp = await fetch(PCR_CSV_URL);
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        const text = await resp.text();
-        if (text.includes('<!DOCTYPE') || text.includes('<html')) throw new Error('Got HTML not CSV');
-        const parsed = Papa.parse(text, { header: true, skipEmptyLines: true });
-        const rows = parsed.data.filter(r => {
-            const id = (r['رقم المريض'] || r['رقم الهوية'] || '').toString().trim();
-            return id !== '' && id !== 'رقم المريض';
-        });
-        if (rows.length > 0) {
-            renderPCRSection(rows);
-        } else {
-            renderPCRDemo();
-        }
-    } catch (e) {
-        console.log('PCR data fallback to demo:', e.message);
-        renderPCRDemo();
-    }
+function pcr() {
+  const y = D.years[year], c = pcrStats(y), o = D.years[otherYear()], oc = o && pcrStats(o), n = k => y.tabs[k] ? y.tabs[k].n : 0;
+  const big = (name, v, first) => `<div${first ? '' : ' class="mid"'}><span>${name}</span><span class="num" style="color:var(--ink)">${v}</span></div>`;
+  const st = [['سلبية', c.neg], ['إيجابية', c.pos], ['بانتظار النتيجة', c.open], ['فقد الاتصال', c.lost]];
+  const after = [['بانتظار التحويل', n('confirmed')], ['محولة للعلاج', n('referred')], ['أتموا العلاج', n('treated')]];
+  const sum = ks => MONTHS.map((m, i) => ks.reduce((t, k) => t + (y.tabs[k] ? y.tabs[k].monthly[i] : 0), 0));
+  const dk = ['negative', 'confirmed', 'referred', 'treated'], done = sum(dk), all = sum(dk.concat('new', 'lost'));
+  const und = dk.concat('new', 'lost').reduce((t, k) => t + (y.tabs[k] ? y.tabs[k].undated || 0 : 0), 0);
+  const w = y.workflow && y.workflow.wait;
+  return head('فحوصات PCR ' + year, 'نتائج الفحص التأكيدي، من جدول الحالات الرئيسي حسب التبويب الذي وصلت له كل حالة.')
+    + `<div class="lead">${big('صدرت نتيجتها', nf(c.done), true)}${big('من ' + nf(c.base) + ' بلاغاً', pct(c.done, c.base) + '%')}${big('بانتظار النتيجة', nf(c.open))}${big('الإيجابية من النتائج', pct(c.pos, c.done) + '%')}${oc ? big('اكتمال ' + otherYear(), pct(oc.done, oc.base) + '%') : ''}</div>` + waiting(y, true)
+    + `<div class="grid">${box('نتيجة الفحص', '', hbars(st), st, w ? '' : 'w6')}${w ? box('مدة انتظار النتيجة', 'منذ وصول البلاغ', hbars(w, col('new')), w) : ''}${box('بعد النتيجة الإيجابية', '', hbars(after, col('referred')), after, w ? '' : 'w6')}`
+    + box('الفحص حسب شهر البلاغ', und ? nf(und) + ' بلاغ بدون تاريخ واضح، غير ظاهر هنا' : 'الأعمدة للبلاغات التي صدرت نتيجتها، والخط لكل البلاغات المطلوب فحصها', months(done, 'var(--main)', all, 'كل البلاغات', 'صدرت نتيجتها', true), [['', 'صدرت نتيجتها', 'كل البلاغات']].concat(MONTHS.map((m, i) => [m, done[i], all[i]])), 'w12')
+    + `</div><p class="foot">لا تدخل في هذا الحساب الإصابات السابقة ولا الحالات المحولة خارج التجمع.</p>` + foot();
 }
-
-function renderPCRDemo() {
-    const demo = {
-        total: 47, sampleCollected: 6, inLab: 8, positive: 9,
-        negative: 7, linked: 10, completed: 7, overdue: 5,
-        warning: 4, normal: 38, avgDays: 12
-    };
-    renderPCRUI(demo);
+function compare() {
+  const a = D.years['2025'], b = D.years['2026'], ks = ORDER.filter(k => a.tabs[k] || b.tabs[k]);
+  const rows = [['كل البلاغات', a.total, b.total]].concat(ks.map(k => [T[k].name, a.tabs[k] ? a.tabs[k].n : 'لا توجد صفحة', b.tabs[k] ? b.tabs[k].n : 'لا توجد صفحة']));
+  const max = Math.max(...rows.slice(1).flatMap(r => [r[1], r[2]]).filter(x => typeof x === 'number'), 1);
+  const bar = (v, c, y, name) => typeof v === 'number' ? `<div style="display:flex;align-items:center;gap:8px;height:18px" ${tipAttr(name + ' في ' + y + ': ' + nf(v))}><i style="display:block;height:14px;border-radius:4px 0 0 4px;background:${c};width:${Math.max(v / max * 86, .4)}%"></i><b class="num" style="font-size:14px;font-weight:600">${nf(v)}</b></div>` : '';
+  const body = `<div class="keys" style="margin-bottom:14px"><span style="--c:var(--ghost)">2025</span><span style="--c:var(--main)">2026</span></div><div style="display:grid;grid-template-columns:minmax(96px,18%) 1fr;gap:14px 14px;align-items:center">${rows.slice(1).map(r => `<span>${r[0]}</span><div style="display:grid;gap:2px">${bar(r[1], 'var(--ghost)', 2025, r[0])}${bar(r[2], 'var(--main)', 2026, r[0])}</div>`).join('')}</div>`;
+  return head('مقارنة 2025 و2026', 'نفس المراحل في السنتين. أرقام 2026 حتى تاريخ آخر تحديث.')
+    + `<div class="lead"><div class="mid"><span>كل البلاغات 2025</span><span class="num" style="color:var(--ink)">${nf(a.total)}</span></div><div class="mid"><span>كل البلاغات 2026</span><span class="num" style="color:var(--ink)">${nf(b.total)}</span></div></div>
+    <div class="grid">${box('عدد الحالات في كل مرحلة', '', body, [['', '2025', '2026']].concat(rows), 'w12')}${box('البلاغات حسب الشهر', '', months(b.all.monthly, 'var(--main)', a.all.monthly, '2025', '2026', true), [['', '2025', '2026']].concat(MONTHS.map((m, i) => [m, a.all.monthly[i], b.all.monthly[i]])), 'w12')}</div>` + foot();
 }
-
-function renderPCRSection(rows) {
-    const counts = {
-        total: rows.length, sampleCollected: 0, inLab: 0, positive: 0,
-        negative: 0, linked: 0, completed: 0, overdue: 0,
-        warning: 0, normal: 0, avgDays: 0
-    };
-    let totalDays = 0, daysCount = 0;
-
-    rows.forEach(r => {
-        // مطابقة أسماء الأعمدة — نبحث بأكثر من احتمال
-        const status = (r['الحالة الحالية'] || r['الحالة'] || '').toString().trim();
-        const alert = (r['مستوى التنبيه'] || '').toString().trim();
-        const result = (r['النتيجة'] || '').toString().trim();
-        const days = parseInt(r['أيام في المسار'] || r['ايام في المسار'] || '0') || 0;
-        const treatDate = (r['تاريخ الربط بالعلاج'] || r['تاريخ الربط'] || '').toString().trim();
-        const resultDate = (r['تاريخ النتيجة'] || '').toString().trim();
-        const labDate = (r['تاريخ الإرسال للمختبر'] || r['تاريخ الارسال للمختبر'] || '').toString().trim();
-
-        // تحديد المرحلة بناءً على الحالة أو البيانات المتوفرة
-        if (status === 'مكتمل') counts.completed++;
-        else if (status === 'تم الربط بالعلاج' || treatDate) counts.linked++;
-        else if (status === 'نتيجة إيجابية' || result === 'إيجابي' || result === 'ايجابي') counts.positive++;
-        else if (status === 'نتيجة سلبية' || result === 'سلبي') counts.negative++;
-        else if (status === 'بانتظار النتيجة' || status === 'أُرسلت للمختبر' || labDate) counts.inLab++;
-        else if (status === 'تم سحب العينة' || !status) counts.sampleCollected++;
-
-        // التنبيهات
-        if (alert === 'متأخر') counts.overdue++;
-        else if (alert === 'تحذير') counts.warning++;
-        else counts.normal++;
-
-        // حساب متوسط الأيام
-        if (days > 0) { totalDays += days; daysCount++; }
-        else {
-            // محاولة حساب الأيام من تاريخ السحب
-            const sampleDate = r['تاريخ سحب العينة'] || r['تاريخ السحب'] || '';
-            if (sampleDate) {
-                const sd = new Date(sampleDate);
-                if (!isNaN(sd)) {
-                    const diff = Math.floor((new Date() - sd) / (1000 * 60 * 60 * 24));
-                    if (diff > 0) { totalDays += diff; daysCount++; }
-                }
-            }
-        }
-    });
-
-    counts.avgDays = daysCount > 0 ? Math.round(totalDays / daysCount) : 0;
-    renderPCRUI(counts);
+function facilities() {
+  const y = D.years[year], ks = [['positive', 'إصابة مؤكدة'], ['negative', 'سلبية'], ['open', 'تحت التقصي'], ['other', 'نتائج أخرى']];
+  return head('الجهات المبلّغة ' + year, 'الجهات التي بلّغت عن ' + D.min + ' حالات أو أكثر، ونتيجة بلاغات كل جهة.')
+    + `<section class="box"><div class="scroll"><table><thead><tr><th>الجهة</th><th class="q">كل البلاغات</th>${ks.map(k => `<th class="q">${k[1]}</th>`).join('')}</tr></thead><tbody>${y.facilities.map(f => `<tr><td style="min-width:170px">${esc(f.name)}</td><td class="q"><b>${nf(f.total)}</b></td>${ks.map(k => `<td class="q">${f[k[0]] === null ? '<span class="hid">محجوب</span>' : nf(f[k[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+    <p class="foot">«إصابة مؤكدة» تشمل المؤكدة والمحولة للعلاج ومن أتموا العلاج. «نتائج أخرى» تشمل الإصابات السابقة وفقد الاتصال والمحولة خارج التجمع. «محجوب» يعني أن العدد صغير، أو أن ظهوره يكشف عدداً صغيراً بجانبه.</p>`;
 }
+const foot = () => `<p class="foot">هذه الصفحة تعرض أعداداً مجمعة فقط، ولا تحتوي على أي اسم أو رقم هوية أو جوال. الأعداد الصغيرة في التوزيعات التفصيلية تندمج تحت «أخرى» أو لا تظهر.</p>`;
 
-function renderPCRUI(d) {
-    // Destroy old charts
-    Object.values(pcrCharts).forEach(c => { if (c && c.destroy) c.destroy(); });
-    pcrCharts = {};
-
-    // KPI cards
-    document.getElementById('pcrKpi').innerHTML = `
-    <div class="pcr-kc pk1 anim"><div class="pkl">إجمالي العينات</div><div class="pkv">${d.total}</div><div class="pks">في نظام التتبع</div></div>
-    <div class="pcr-kc pk2 anim"><div class="pkl">في المختبر</div><div class="pkv">${d.inLab}</div><div class="pks">بانتظار النتائج</div></div>
-    <div class="pcr-kc pk3 anim"><div class="pkl">نتيجة إيجابية</div><div class="pkv">${d.positive}</div><div class="pks">بحاجة ربط بالعلاج</div></div>
-    <div class="pcr-kc pk4 anim"><div class="pkl">حالات متأخرة</div><div class="pkv">${d.overdue}</div><div class="pks">تحتاج تدخل فوري</div></div>
-    <div class="pcr-kc pk5 anim"><div class="pkl">مرتبطة بالعلاج</div><div class="pkv">${d.linked}</div><div class="pks">تم التحويل</div></div>
-    <div class="pcr-kc pk6 anim"><div class="pkl">متوسط الأيام</div><div class="pkv">${d.avgDays}</div><div class="pks">من السحب للنتيجة</div></div>`;
-
-    // Pipeline
-    const stages = [
-        { count: d.sampleCollected, label: 'سحب العينة' },
-        { count: d.inLab, label: 'في المختبر' },
-        { count: d.positive, label: 'إيجابية' },
-        { count: d.linked, label: 'مرتبطة بالعلاج' },
-        { count: d.negative, label: 'سلبية' },
-        { count: d.completed, label: 'مكتمل' }
-    ];
-    document.getElementById('pcrPipeline').innerHTML = stages.map(s =>
-        `<div class="pcr-stage"><div class="ps-count">${s.count}</div><div class="ps-label">${s.label}</div><div class="ps-pct">${d.total > 0 ? Math.round(s.count / d.total * 100) : 0}%</div></div>`
-    ).join('');
-
-    // Status doughnut chart
-    pcrCharts.status = new Chart(document.getElementById('pcrStatusChart'), {
-        type: 'doughnut',
-        data: {
-            labels: ['سحب العينة', 'في المختبر', 'إيجابية', 'سلبية', 'مرتبطة بالعلاج', 'مكتمل'],
-            datasets: [{
-                data: [d.sampleCollected, d.inLab, d.positive, d.negative, d.linked, d.completed],
-                backgroundColor: ['rgba(34,211,238,.8)', 'rgba(59,130,246,.8)', 'rgba(245,158,11,.8)', 'rgba(16,185,129,.8)', 'rgba(167,139,250,.8)', 'rgba(163,230,53,.8)'],
-                borderWidth: 0, borderRadius: 4, spacing: 3
-            }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } }, tooltip: tip } }
-    });
-
-    // Alerts bar chart
-    pcrCharts.alerts = new Chart(document.getElementById('pcrAlertChart'), {
-        type: 'bar',
-        data: {
-            labels: ['عادي', 'تحذير', 'متأخر'],
-            datasets: [{
-                data: [d.normal, d.warning, d.overdue],
-                backgroundColor: ['rgba(16,185,129,.7)', 'rgba(245,158,11,.7)', 'rgba(239,68,68,.7)'],
-                borderRadius: 8, borderSkipped: false, barPercentage: 0.6
-            }]
-        },
-        options: {
-            responsive: true, maintainAspectRatio: false,
-            scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(255,255,255,.03)' }, beginAtZero: true } },
-            plugins: { legend: { display: false }, tooltip: tip }
-        }
-    });
-
-    // Alert summary cards
-    document.getElementById('pcrAlerts').innerHTML = `
-    <div class="pcr-alert-item pa-ok"><div class="pa-label">عادي</div><div class="pa-val">${d.normal}</div><div class="pa-desc">في الوقت المحدد</div></div>
-    <div class="pcr-alert-item pa-warn"><div class="pa-label">تحذير</div><div class="pa-val">${d.warning}</div><div class="pa-desc">يقترب من الحد</div></div>
-    <div class="pcr-alert-item pa-danger"><div class="pa-label">متأخر</div><div class="pa-val">${d.overdue}</div><div class="pa-desc">تجاوز الحد الزمني</div></div>`;
+/* ---------- التنقل ---------- */
+function drawNav() {
+  const y = D.years[year];
+  $('#years').innerHTML = Object.keys(D.years).sort().reverse().map(v => `<button data-year="${v}" aria-pressed="${v === year}">${v}</button>`).join('');
+  const item = (k, name, c, n, off) => `<button data-go="${k}" ${page === k ? 'aria-current="page"' : ''} ${off ? 'disabled' : ''}>${c ? `<span class="k" style="background:${c}"></span>` : ''}${name}${n !== undefined ? `<span class="c">${n}</span>` : ''}</button>`;
+  $('#nav').innerHTML = item('home', 'نظرة عامة', '', nf(y.total)) + '<div class="grp">مراحل الحالات</div>' + ORDER.map(k => item(k, T[k].name, col(k), y.tabs[k] ? nf(y.tabs[k].n) : '', !y.tabs[k])).join('')
+    + '<div class="grp">متابعة</div>' + item('pcr', 'فحوصات PCR') + item('facilities', 'الجهات المبلّغة') + item('compare', 'مقارنة السنتين');
 }
+function draw(keep) {
+  if (T[page] && !D.years[year].tabs[page]) page = 'home';
+  drawNav();
+  const cur = $('#nav [aria-current]'), bar = $('#nav');
+  if (cur && bar.scrollWidth > bar.clientWidth) bar.scrollLeft += cur.getBoundingClientRect().left + cur.offsetWidth / 2 - bar.getBoundingClientRect().left - bar.clientWidth / 2;
+  $('#main').innerHTML = page === 'home' ? home() : page === 'pcr' ? pcr() : page === 'compare' ? compare() : page === 'facilities' ? facilities() : tab(page);
+  if (!keep) window.scrollTo(0, 0);
+}
+function readHash() { const m = location.hash.slice(1).split('/'); if (D && D.years[m[0]]) year = m[0]; page = ['home', 'pcr', 'compare', 'facilities'].concat(ORDER).includes(m[1]) ? m[1] : 'home'; }
+function go() { location.hash = year + '/' + page; }
+addEventListener('hashchange', () => { if (D) { readHash(); draw(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go],[data-year],[data-swap],[data-retry]'); if (!b) return;
+  if (b.dataset.go) { page = b.dataset.go; go(); }
+  else if (b.dataset.year) { year = b.dataset.year; go(); }
+  else if (b.dataset.retry !== undefined) load();
+  else { const c = $('#' + b.dataset.swap + 'c'), t = $('#' + b.dataset.swap + 't'), on = t.hidden; t.hidden = !on; c.hidden = on; b.textContent = on ? 'رسم' : 'جدول'; b.setAttribute('aria-pressed', on); }
+});
+document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('g.go'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); page = g.dataset.go; go(); } });
+document.addEventListener('pointermove', e => {
+  const m = e.target.closest && e.target.closest('[data-tip]'), t = $('#tip');
+  if (!m) { t.style.opacity = 0; return; }
+  t.textContent = m.dataset.tip; t.style.opacity = 1;
+  const r = t.getBoundingClientRect();
+  t.style.left = Math.min(Math.max(e.clientX - r.width / 2, 8), innerWidth - r.width - 8) + 'px';
+  t.style.top = (e.clientY - r.height - 14 < 8 ? e.clientY + 18 : e.clientY - r.height - 14) + 'px';
+});
+function setTheme(v) { document.documentElement.dataset.theme = v; $('#theme').textContent = v === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'; try { localStorage.setItem('theme', v); } catch (_) {} }
+$('#theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+$('#print').onclick = () => print();
+let saved = null; try { saved = localStorage.getItem('theme'); } catch (_) {}
+setTheme(saved || 'light');
 
-// Load PCR data after main dashboard
-const origLoad = loadAllData;
-const wrappedLoad = async function() { await origLoad.call(this); loadPCRData(); };
-loadAllData = wrappedLoad;
+/* ---------- التحميل: إذا تعذر المصدر تظهر رسالة واضحة، ولا تظهر أرقام تجريبية أبداً ---------- */
+async function load(quiet) {
+  try {
+    const j = window.__DATA__ || await (await fetch(API_URL, { cache: 'no-store' })).json();
+    if (j.status !== 'success') throw new Error('source');
+    D = j; readHash(); draw(quiet);
+  } catch (_) {
+    if (!D) $('#main').innerHTML = '<div class="state"><h2>تعذر تحميل البيانات</h2><p>مصدر الأعداد لا يستجيب الآن. أعد المحاولة بعد دقيقة.</p><button data-retry>إعادة المحاولة</button></div>';
+  }
+}
+load();
+setInterval(() => load(true), 10 * 60 * 1000);
 </script>
 </body>
 </html>
